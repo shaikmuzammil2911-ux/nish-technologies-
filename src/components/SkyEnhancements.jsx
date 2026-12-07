@@ -149,16 +149,6 @@ export default function SkyEnhancements() {
         ↑
       </button>
 
-      {/* Floating Quick-Apply / Stipend Offer Pill */}
-      <button
-        type="button"
-        className="sky-floating-offer-pill"
-        onClick={() => setShowQuickApply(true)}
-      >
-        <span>✨</span>
-        <span>Quick Apply • ₹30,000/mo Stipend</span>
-      </button>
-
       {/* Welcome / Stipend Announcement Popup */}
       {showWelcomePopup && (
         <div className="sky-popup-overlay" onClick={() => setShowWelcomePopup(false)}>

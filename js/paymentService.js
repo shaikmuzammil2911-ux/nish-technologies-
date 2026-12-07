@@ -43,7 +43,7 @@ export class PaymentService {
       ? (APP_CONFIG.coursePricing?.platformFee || 4) 
       : (APP_CONFIG.pricing.platformFee || 3);
 
-    const totalAmount = baseFee + platformFee;
+    const totalAmount = Math.max(153, baseFee + platformFee);
 
     const order = {
       orderId,
@@ -91,10 +91,12 @@ export class PaymentService {
    */
   async processPayment(order, paymentMethod = "UPI") {
     return new Promise((resolve, reject) => {
-      // Primary: Open official Razorpay.me payment link (@shaikmuzammil2682)
+      // Primary: Open official Razorpay.me payment link with minimum ₹153
       if (this.razorpayMeUrl) {
         try {
-          window.open(this.razorpayMeUrl, "_blank", "noopener,noreferrer");
+          const payAmount = Math.max(153, Number(order.totalAmount) || 153);
+          const payUrl = `${this.razorpayMeUrl.replace(/\/+$/, "")}/${payAmount}`;
+          window.open(payUrl, "_blank", "noopener,noreferrer");
           setTimeout(async () => {
             try {
               const paymentId = "pay_rzpme_" + Math.random().toString(36).substring(2, 12).toUpperCase();
