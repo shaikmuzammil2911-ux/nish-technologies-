@@ -11,7 +11,7 @@ export class PaymentService {
     this.totalAmount = APP_CONFIG.pricing.total; // 153
     this.isSandbox = config.isSandbox !== undefined ? config.isSandbox : false;
     this.gatewayKey = config.gatewayKey || APP_CONFIG.razorpayKeyId || "rzp_test_TndXiRp8L7QJ68";
-    this.razorpayMeUrl = config.razorpayMeUrl || APP_CONFIG.razorpayMeUrl || "https://razorpay.me/@nishtechnologiesinc";
+    this.razorpayMeUrl = config.razorpayMeUrl || APP_CONFIG.razorpayMeUrl || "https://rzp.io/rzp/tczvHvH";
     this.keySecret = config.keySecret || "UaGVTH5mpxBowg5Ok3qbGRcP";
     this.listeners = {
       success: [],

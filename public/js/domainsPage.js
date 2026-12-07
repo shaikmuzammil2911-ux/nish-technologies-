@@ -1,5 +1,5 @@
 import { DOMAINS, APP_CONFIG } from '/js/data.js';
-import { paymentService } from '/js/paymentService.js?v=20261207b';
+import { paymentService } from '/js/paymentService.js?v=20261207c';
 
 function initDomainsPage() {
   const catalog = document.getElementById('domains-catalog-container');
