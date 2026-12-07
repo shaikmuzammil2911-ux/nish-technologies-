@@ -87,13 +87,6 @@ main {
   border-color: var(--sky-400) !important;
 }
 
-/* Footer Sky-Blue Deep Gradient */
-.site-footer,
-footer {
-  background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #0ea5e9 100%) !important;
-  color: #ffffff !important;
-}
-
 /* ==========================================================================
    SCROLL PROGRESS BAR & SCROLL-TO-TOP BUTTON
    ========================================================================== */
