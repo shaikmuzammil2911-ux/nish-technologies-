@@ -7,7 +7,7 @@ export default function HomePage() {
   return (
     <>
       <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-      <LegacyScriptRunner scriptSrc="/js/app.js?v=20261207" />
+      <LegacyScriptRunner scriptSrc="/js/app.js?v=20261207b" />
     </>
   );
 }
