@@ -1,0 +1,367 @@
+/* ==========================================================================
+   NTI SKY-BLUE THEME, SCROLLING ANIMATIONS & POPUPS
+   ========================================================================== */
+
+:root {
+  --sky-50: #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-200: #bae6fd;
+  --sky-300: #7dd3fc;
+  --sky-400: #38bdf8;
+  --sky-500: #0ea5e9;
+  --sky-600: #0284c7;
+  --sky-gradient-main: linear-gradient(180deg, #cdeaff 0%, #e0f2fe 35%, #d2edff 70%, #bfe4ff 100%);
+  --sky-gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.92) 100%);
+}
+
+/* Global Sky-Blue Background */
+html,
+body {
+  background: var(--sky-gradient-main) !important;
+  background-color: #d8f0ff !important;
+  background-attachment: fixed !important;
+}
+
+/* Navbar in Sky-Blue Glass */
+.site-navbar {
+  background: rgba(224, 242, 254, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35) !important;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.site-navbar.scrolled {
+  background: rgba(224, 242, 254, 0.96) !important;
+  box-shadow: 0 8px 28px rgba(2, 132, 199, 0.14) !important;
+}
+
+/* All Sections Sky-Blue Backgrounds */
+.hero-section,
+section,
+.domains-page-header,
+.admin-login-wrapper,
+.admin-main,
+main {
+  background-color: transparent !important;
+}
+
+.hero-section {
+  background: radial-gradient(circle at 80% 20%, rgba(125, 211, 252, 0.45) 0%, rgba(224, 242, 254, 0.85) 55%, rgba(186, 230, 253, 0.75) 100%) !important;
+}
+
+.stats-section,
+.why-join-section,
+.programs-section,
+.domains-section,
+.qualifier-section,
+.leadership-section,
+.testimonials-section,
+.faq-section {
+  background: linear-gradient(180deg, rgba(224, 242, 254, 0.75) 0%, rgba(186, 230, 253, 0.45) 100%) !important;
+}
+
+/* Keep Cards Crisp White / Glassmorphic for High Readability */
+.domain-card,
+.catalog-domain-card,
+.program-card,
+.why-card,
+.stat-card,
+.faq-item,
+.testimonial-card,
+.admin-card,
+.modal-content,
+.modal-box,
+.portal-card {
+  background: var(--sky-gradient-card) !important;
+  border-color: rgba(125, 211, 252, 0.55) !important;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08) !important;
+}
+
+.domain-card:hover,
+.catalog-domain-card:hover,
+.program-card:hover,
+.why-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 18px 40px rgba(2, 132, 199, 0.16) !important;
+  border-color: var(--sky-400) !important;
+}
+
+/* Footer Sky-Blue Deep Gradient */
+.site-footer,
+footer {
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 50%, #0ea5e9 100%) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   SCROLL PROGRESS BAR & SCROLL-TO-TOP BUTTON
+   ========================================================================== */
+#nti-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #0066ff);
+  z-index: 99999;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.6);
+}
+
+.nti-scroll-top-btn {
+  position: fixed;
+  bottom: 98px;
+  left: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
+  cursor: pointer;
+  z-index: 9990;
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.nti-scroll-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.nti-scroll-top-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 30px rgba(2, 132, 199, 0.45);
+}
+
+/* ==========================================================================
+   SCROLLING REVEAL ANIMATIONS
+   ========================================================================== */
+.nti-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.nti-reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nti-reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nti-reveal-zoom {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nti-reveal.is-visible,
+.nti-reveal-left.is-visible,
+.nti-reveal-right.is-visible,
+.nti-reveal-zoom.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@keyframes skyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-badge-pill,
+.floating-pill,
+.hero-visual-col img {
+  animation: skyFloat 4.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   INTERACTIVE POPUPS & MODAL ENHANCEMENTS
+   ========================================================================== */
+.modal-overlay.active .modal-content,
+.modal-overlay.active .modal-box,
+.sky-popup-card {
+  animation: popupSpringIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popupSpringIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.sky-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 25, 52, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sky-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: linear-gradient(145deg, #ffffff 0%, #e0f2fe 100%);
+  border: 2px solid #7dd3fc;
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 28px 64px rgba(2, 132, 199, 0.28);
+  color: #0e2040;
+}
+
+.sky-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #0284c7;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid #bae6fd;
+  transition: all 0.2s ease;
+}
+
+.sky-popup-close:hover {
+  background: #0284c7;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.sky-popup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0284c7;
+  color: #ffffff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.sky-popup-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  color: #071326;
+}
+
+.sky-popup-desc {
+  font-size: 0.96rem;
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.sky-popup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sky-popup-btn-primary {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0066ff, #0284c7);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sky-popup-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(0, 102, 255, 0.35);
+}
+
+.sky-popup-btn-secondary {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0284c7;
+  font-weight: 700;
+  font-size: 0.94rem;
+  border: 1.5px solid #7dd3fc;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sky-popup-btn-secondary:hover {
+  background: #f0f9ff;
+}
+
+.sky-floating-offer-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9985;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sky-floating-offer-pill:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 34px rgba(2, 132, 199, 0.45);
+}
