@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 export function extractHtmlBody(relativeFilePath) {
-  const fullPath = path.join(process.cwd(), relativeFilePath);
+  const fullPath = path.join(/*turbopackIgnore: true*/ process.cwd(), relativeFilePath);
   const html = fs.readFileSync(fullPath, 'utf8');
 
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
@@ -24,7 +24,7 @@ export function extractHtmlBody(relativeFilePath) {
 }
 
 export function extractHeadStyles(relativeFilePath) {
-  const fullPath = path.join(process.cwd(), relativeFilePath);
+  const fullPath = path.join(/*turbopackIgnore: true*/ process.cwd(), relativeFilePath);
   const html = fs.readFileSync(fullPath, 'utf8');
   const styleMatches = html.match(/<style[^>]*>[\s\S]*?<\/style>/gi);
   return styleMatches ? styleMatches.join('\n') : '';
