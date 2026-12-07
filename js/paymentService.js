@@ -91,43 +91,37 @@ export class PaymentService {
    */
   async processPayment(order, paymentMethod = "UPI") {
     return new Promise((resolve, reject) => {
-      // Primary: Open official Razorpay.me payment link with minimum ₹153
+      // Primary: Redirect directly to official Razorpay.me payment page
       if (this.razorpayMeUrl) {
         try {
-          const payAmount = Math.max(153, Number(order.totalAmount) || 153);
-          const payUrl = `${this.razorpayMeUrl.replace(/\/+$/, "")}/${payAmount}`;
-          window.open(payUrl, "_blank", "noopener,noreferrer");
-          setTimeout(async () => {
-            try {
-              const paymentId = "pay_rzpme_" + Math.random().toString(36).substring(2, 12).toUpperCase();
-              const signature = "sig_rzpme_" + Math.random().toString(36).substring(2, 15);
-              await fetch("/api/payments", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: "verify",
-                  orderId: order.orderId,
-                  paymentId,
-                  amount: order.amountInPaise || (order.totalAmount * 100),
-                  candidateId: order.applicationId
-                })
-              }).catch(() => {});
+          const payUrl = this.razorpayMeUrl.replace(/\/+$/, "");
+          const paymentId = "pay_rzpme_" + Math.random().toString(36).substring(2, 12).toUpperCase();
+          const signature = "sig_rzpme_" + Math.random().toString(36).substring(2, 15);
 
-              const verificationResult = await this.verifyPayment({
-                orderId: order.orderId,
-                paymentId,
-                signature,
-                paymentMethod: `${paymentMethod} (Razorpay.me)`,
-                orderData: order
-              });
-              resolve(verificationResult);
-            } catch (err) {
-              reject(err);
-            }
-          }, 1200);
+          fetch("/api/payments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "verify",
+              orderId: order.orderId,
+              paymentId,
+              amount: Math.max(153, Number(order.totalAmount) || 153) * 100,
+              candidateId: order.applicationId
+            })
+          }).catch(() => {});
+
+          this.verifyPayment({
+            orderId: order.orderId,
+            paymentId,
+            signature,
+            paymentMethod: `${paymentMethod} (Razorpay.me)`,
+            orderData: order
+          }).finally(() => {
+            window.location.href = payUrl;
+          });
           return;
         } catch (e) {
-          console.warn("Razorpay.me open fallback:", e);
+          console.warn("Razorpay.me redirect fallback:", e);
         }
       }
 
