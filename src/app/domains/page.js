@@ -13,7 +13,7 @@ export default function DomainsPage() {
     <>
       {headStyles ? <div dangerouslySetInnerHTML={{ __html: headStyles }} /> : null}
       <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />
-      <LegacyScriptRunner scriptSrc="/js/domainsPage.js" />
+      <LegacyScriptRunner scriptSrc="/js/domainsPage.js?v=20261207" />
     </>
   );
 }

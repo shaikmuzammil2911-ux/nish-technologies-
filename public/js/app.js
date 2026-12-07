@@ -2,7 +2,7 @@
 // Complete Interactivity, Dynamic Domain Architecture, Payment & Exam Engine
 
 import { APP_CONFIG, DOMAINS, CATEGORIES, PROGRAMS, WHY_JOIN_CARDS, STATS } from './data.js';
-import { paymentService } from './paymentService.js';
+import { paymentService } from './paymentService.js?v=20261207';
 import { getExamQuestionsForCandidate } from './examQuestions.js';
 import { getStudyMaterialForDomain } from './studyMaterialData.js';
 import { PYTHON_FULLSTACK_COURSE, getCourseForDomain } from './courseData.js';

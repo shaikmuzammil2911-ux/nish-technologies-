@@ -6,9 +6,9 @@ export default function LegacyScriptRunner({ scriptSrc }) {
   useEffect(() => {
     const existing = document.querySelector(`script[data-nti-script="${scriptSrc}"]`);
     if (existing) {
-      if (scriptSrc === '/js/app.js' && typeof window.initNTIApp === 'function') {
+      if (scriptSrc.startsWith('/js/app.js') && typeof window.initNTIApp === 'function') {
         window.initNTIApp();
-      } else if (scriptSrc === '/js/domainsPage.js' && typeof window.initDomainsPage === 'function') {
+      } else if (scriptSrc.startsWith('/js/domainsPage.js') && typeof window.initDomainsPage === 'function') {
         window.initDomainsPage();
       }
       return;
