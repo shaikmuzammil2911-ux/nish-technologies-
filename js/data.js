@@ -23,9 +23,9 @@ export const APP_CONFIG = {
     currencySymbol: "₹"
   },
   coursePricing: {
-    courseFee: 200,
+    courseFee: 150,
     platformFee: 4,
-    total: 204,
+    total: 154,
     currencySymbol: "₹"
   },
   whatsappGroupUrl: "https://chat.whatsapp.com/invite/NTI-Qualifier-Official-Batch-2026",
@@ -679,11 +679,11 @@ export const PROGRAMS = [
     subtitle: "Python Full Stack & Domain Courses with Live Modules & Certificate",
     description: "Master full-stack and specialized technologies with Topmate-style video modules, live code labs, practical projects, domain assessments, and verifiable certification.",
     duration: "Self-Paced / 3 Months",
-    badge: "₹200 Fee + ₹4 Platform",
+    badge: "₹150 Fee + ₹4 Platform",
     icon: "book-open",
-    fee: 200,
+    fee: 150,
     platformFee: 4,
-    totalFee: 204
+    totalFee: 154
   },
   {
     id: "certification",

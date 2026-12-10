@@ -1,5 +1,5 @@
 import { DOMAINS, APP_CONFIG } from '/js/data.js';
-import { paymentService } from '/js/paymentService.js?v=20261207c';
+import { paymentService } from '/js/paymentService.js?v=20261210';
 
 function initDomainsPage() {
   const catalog = document.getElementById('domains-catalog-container');
@@ -159,7 +159,7 @@ function initDomainsPage() {
       document.getElementById('ticket-program').textContent = verified.candidate.program || 'Course Program';
     }
     if (document.getElementById('ticket-amount')) {
-      document.getElementById('ticket-amount').textContent = `₹${verified.amountPaid || 204} (Verified)`;
+      document.getElementById('ticket-amount').textContent = `₹${verified.amountPaid || 154} (Verified)`;
     }
     const chanBtn = document.getElementById('btn-join-whatsapp-channel');
     if (chanBtn) chanBtn.href = verified.whatsappChannelUrl || 'https://whatsapp.com/channel/0029Vb9EdXyGU3BCLhfpAa43';

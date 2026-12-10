@@ -2,7 +2,7 @@
 // Complete Interactivity, Dynamic Domain Architecture, Payment & Exam Engine
 
 import { APP_CONFIG, DOMAINS, CATEGORIES, PROGRAMS, WHY_JOIN_CARDS, STATS } from './data.js';
-import { paymentService } from './paymentService.js?v=20261207c';
+import { paymentService } from './paymentService.js?v=20261210';
 import { getExamQuestionsForCandidate } from './examQuestions.js';
 import { getStudyMaterialForDomain } from './studyMaterialData.js';
 import { PYTHON_FULLSTACK_COURSE, getCourseForDomain } from './courseData.js';
@@ -501,7 +501,7 @@ class NTIApp {
   }
 
   // =========================================================================
-  // PAYMENT FLOW (PRICING: Internship ₹150+₹3=₹153 | Course ₹200+₹4=₹204)
+  // PAYMENT FLOW (PRICING: Internship ₹150+₹3=₹153 | Course ₹150+₹4=₹154)
   // =========================================================================
   openPaymentModal(order) {
     const isCourse = (order.candidate?.program || '').includes('Course');

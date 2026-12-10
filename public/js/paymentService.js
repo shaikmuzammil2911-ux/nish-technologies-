@@ -36,7 +36,7 @@ export class PaymentService {
     const isCourse = program.toLowerCase().includes("course");
 
     const baseFee = isCourse 
-      ? (APP_CONFIG.coursePricing?.courseFee || 200) 
+      ? (APP_CONFIG.coursePricing?.courseFee || 150) 
       : (APP_CONFIG.pricing.examFee || 150);
 
     const platformFee = isCourse 
@@ -233,7 +233,7 @@ export class PaymentService {
         totalQuestions: 45,
         status: "PURCHASED & SCHEDULED"
       },
-      amountPaid: orderData.totalAmount || (orderData.candidate?.program?.toLowerCase().includes("course") ? 204 : 153),
+      amountPaid: orderData.totalAmount || (orderData.candidate?.program?.toLowerCase().includes("course") ? 154 : 153),
       currency: "INR",
       paymentStatus: "PAID",
       examStatus: "ELIGIBLE_FOR_EXAM",
